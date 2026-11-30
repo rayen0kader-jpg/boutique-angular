@@ -1,0 +1,14 @@
+<section class="panel">
+  <h2>Gestion des produits</h2>
+  <app-product-add (productCreated)="ajouter($event)"></app-product-add>
+  <h3>Produits existants</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Nom</th><th>Prix</th><th>Stock</th><th>Actions</th></tr></thead>
+    <tbody>
+      @for (p of produits; track p.id) {
+        <tr><td>{{ p.nom }}</td><td>{{ p.prix }} DT</td><td>{{ p.stock }}</td>
+          <td><button (click)="modifier(p)">Modifier prix</button><button class="danger" (click)="supprimer(p.id)">Supprimer</button></td></tr>
+      }
+    </tbody>
+  </table></div>
+</section>

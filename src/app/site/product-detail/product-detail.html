@@ -1,0 +1,10 @@
+@if (message) { <p>{{ message }}</p> }
+@if (produit) {
+  <section class="detail-panel">
+    <h3>Détails du produit</h3>
+    <img [src]="produit.image" [alt]="produit.nom">
+    <h4>{{ produit.nom }}</h4>
+    <p>{{ produit.description }}</p>
+    <p>Prix : {{ produit.prix }} DT</p>
+  </section>
+}

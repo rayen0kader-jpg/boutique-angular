@@ -1,0 +1,13 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="product-form">
+  <h3>Ajouter un produit</h3>
+  <label>Nom du produit<input formControlName="nom" placeholder="Nom du produit"></label>
+  @if (form.controls.nom.touched && form.controls.nom.invalid) { <small>Le nom est obligatoire (2 caractères minimum).</small> }
+  <label>Prix (DT)<input type="number" formControlName="prix"></label>
+  <label>Quantité en stock<input type="number" formControlName="stock"></label>
+  <label>Description<textarea formControlName="description"></textarea></label>
+  <label>Image<input formControlName="image"></label>
+  <label>Deuxième image<input formControlName="image2"></label>
+  <label>Catégorie<select formControlName="categId"><option value="C1">Informatique</option><option value="C2">Accessoires</option></select></label>
+  <label>Solde (%)<input type="number" formControlName="solde" min="0" max="100"></label>
+  <button type="submit">Ajouter</button>
+</form>

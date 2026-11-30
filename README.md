@@ -1,59 +1,34 @@
-# Projets01
+# ONE STOP SHOP — Projet Angular (TP2 à TP11)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.24.
+## Démarrage
+1. Installer Node.js (version compatible avec Angular 21).
+2. Dans le dossier du projet : `npm install`
+3. Dans un premier terminal : `npm start` puis ouvrir `http://localhost:4200`.
+4. Pour les TPs 9 et 11 avec données HTTP, dans un deuxième terminal :
+   - `npm install -g json-server`
+   - depuis la racine du projet : `json-server --watch src/app/shared/mock-data/data.json --port 3000`
+   - vérifier `http://localhost:3000/produits`.
 
-## Development server
+Si json-server n'est pas lancé, la page Produits affiche le catalogue local de secours. Les opérations d'ajout/suppression dans l'espace admin nécessitent json-server.
 
-To start a local development server, run:
+## Navigation
+- `/products` : boutique
+- `/about` : à propos
+- `/contact` : contact
+- `/admin/homeadm` : accueil administration
+- `/admin/gestprod` : gestion des produits
+- Toute URL inconnue affiche la page 404.
 
-```bash
-ng serve
-```
+## TPs couverts dans la version finale
+- TP2 : composants Angular.
+- TP3 : modèles Produit, Catégorie, Client et catalogue local.
+- TP4 : interpolation, property/event binding, boucle `@for`.
+- TP5 : conditions `@if`, `ngClass`, stock et soldes.
+- TP6 : routage plat (étape de TP réalisée dans l'historique), puis routage imbriqué final demandé au TP7.
+- TP7 : routes enfants Home et Admin.
+- TP8 : communication parent/enfant avec `@Input()` et affichage conditionnel du détail.
+- TP9 : service ProductService et injection.
+- TP10 : formulaire réactif avec FormGroup/FormControl et validations.
+- TP11 : HttpClient, Observables et opérations CRUD via json-server.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Note : les TPs 6 et 7 sont des étapes successives du cours. La configuration finale conserve le routage imbriqué du TP7, qui remplace le routage plat du TP6.

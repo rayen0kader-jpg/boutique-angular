@@ -1,4 +1,12 @@
-
 <app-navigation-bar></app-navigation-bar>
-<app-menu></app-menu>
-<app-products></app-products>
+<main class="site-layout">
+  <aside class="side-menu">
+    <h3>Menu</h3>
+    <a routerLink="products">Produits</a>
+    <a routerLink="about">À propos</a>
+    <a routerLink="contact">Contact</a>
+  </aside>
+  <section class="page-content">
+    <router-outlet></router-outlet>
+  </section>
+</main>

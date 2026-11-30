@@ -1,37 +1,19 @@
-
 <h2>{{ title }}</h2>
-
 <div class="products">
   @for (produit of produits; track produit.id) {
-    <article class="product">
+    <article class="product" [ngClass]="{ 'rupture': produit.stock === 0 }">
+      <img [src]="produit.isHovered ? produit.image2 : produit.image" [alt]="produit.nom"
+        (mouseenter)="produit.isHovered = true" (mouseleave)="produit.isHovered = false">
       <h3>{{ produit.nom }}</h3>
-
-      <img
-  [src]="produit.isHovered ? produit.image2 : produit.image"
-  [alt]="produit.nom"
-  (mouseenter)="produit.isHovered = true"
-  (mouseleave)="produit.isHovered = false"
-  width="200"
-/>
-
-      <p>Prix : {{ produit.prix }} DT</p>
-<p>
-  Prix après solde :
-  {{ produit.prix * (1 - produit.solde / 100) }} DT
-</p>
-
-      <button
-        [disabled]="!produit.description"
-        (click)="afficherDetails(produit)"
-      >
-        Détails
-      </button>
-      @if (produit.stock>0){
-        <button>Ajouter au panier</button>
-      }@else{
-        <p style="color: red;">produit non disponible</p>
-      }
-      
+      @if (produit.solde > 0) {
+        <p><s>{{ produit.prix }} DT</s> <strong>{{ produit.prix * (1 - produit.solde / 100) | number:'1.0-2' }} DT</strong></p>
+      } @else { <p>{{ produit.prix }} DT</p> }
+      <button [disabled]="!produit.description" (click)="afficherDetails(produit)">Détails</button>
+      @if (produit.stock > 0) { <button>Ajouter au panier</button> }
+      @else { <p class="indisponible">Non disponible</p> }
     </article>
   }
 </div>
+@if (selectedProduct) {
+  <app-product-detail [produit]="selectedProduct" [message]="'Salut, je suis ton père !'"></app-product-detail>
+}
